@@ -19,8 +19,8 @@ function App() {
       <Box component="main">
         <Hero />
         <Summary />
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
         <Contact />
       </Box>
