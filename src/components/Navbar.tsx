@@ -4,7 +4,6 @@ import Toolbar from "@mui/material/Toolbar";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Drawer from "@mui/material/Drawer";
 import List from "@mui/material/List";
@@ -16,13 +15,14 @@ import useScrollTrigger from "@mui/material/useScrollTrigger";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 import { navLinks, profile } from "../data/content";
+import { palette } from "../theme/theme";
 
 export default function Navbar() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [open, setOpen] = useState(false);
   const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 10 });
-  const resumeHref = `${import.meta.env.BASE_URL}Alvin_Ndungu_CV.pdf`;
+  // const resumeHref = `${import.meta.env.BASE_URL}Alvin_Ndungu_CV.pdf`;
 
   const handleNav = (href: string) => {
     setOpen(false);
@@ -35,9 +35,9 @@ export default function Navbar() {
       position="fixed"
       elevation={0}
       sx={{
-        bgcolor: scrolled ? "rgba(251,244,242,0.92)" : "transparent",
+        bgcolor: scrolled ? palette.backgroundTint92 : palette.transparent,
         backdropFilter: scrolled ? "blur(10px)" : "none",
-        borderBottom: scrolled ? "1px solid" : "1px solid transparent",
+        borderBottom: scrolled ? "1px solid" : `1px solid ${palette.transparent}`,
         borderColor: "divider",
         transition: "all 0.25s ease",
         color: "text.primary",
@@ -69,9 +69,6 @@ export default function Navbar() {
                   {link.label}
                 </Typography>
               ))}
-              <Button variant="contained" color="primary" href={resumeHref} download>
-                Download CV
-              </Button>
             </Stack>
           )}
 
@@ -93,9 +90,6 @@ export default function Navbar() {
             </ListItem>
           ))}
           <ListItem sx={{ mt: 1 }}>
-            <Button component="a" color="primary" size="large" href={resumeHref} download>
-              Download Resume
-            </Button>
           </ListItem>
         </List>
       </Drawer>

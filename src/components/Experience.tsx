@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
+import { keyframes } from "@mui/system";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import Paper from "@mui/material/Paper";
@@ -10,10 +11,23 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import { experience } from "../data/content";
+import { palette } from "../theme/theme";
+import TechChip from "./TechChip";
+
+const currentRolePulse = keyframes`
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 ${palette.availabilityGreenBright};
+  }
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 7px ${palette.availabilityGreenTint};
+  }
+`;
 
 export default function Experience() {
   return (
-    <Box id="experience" component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.default" }}>
+    <Box id="experience" component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.paper" }}>
       <Container maxWidth="lg">
         <Typography variant="overline" color="primary.main" fontWeight={700} letterSpacing={2}>
           CAREER JOURNEY
@@ -27,11 +41,10 @@ export default function Experience() {
         </Typography>
 
         <Stack spacing={4} sx={{ position: "relative" }}>
-          {/* vertical timeline line */}
           <Box
             sx={{
               position: "absolute",
-              left: { xs: 10, md: "50%" },
+              left: { xs: 10, md: 196 },
               top: 12,
               bottom: 12,
               width: 2,
@@ -41,52 +54,61 @@ export default function Experience() {
           />
 
           {experience.map((job, idx) => (
-            <Box key={job.role} sx={{ position: "relative", pl: { xs: 4, sm: 0 } }}>
-              {/* node */}
+            <Box
+              key={job.role}
+              sx={{
+                position: "relative",
+                pl: { xs: 4, md: 0 },
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", md: "164px 64px 1fr" },
+                alignItems: "start",
+                columnGap: { md: 0 },
+              }}
+            >
               <Box
                 sx={{
                   position: "absolute",
-                  left: { xs: 4, md: "50%" },
+                  left: { xs: 4, md: 190 },
                   top: 8,
-                  transform: { md: "translateX(-50%)" },
                   width: 14,
                   height: 14,
                   borderRadius: "50%",
-                  bgcolor: "primary.main",
+                  bgcolor: idx === 0 ? palette.availabilityGreenBright : "primary.main",
                   border: "3px solid",
                   borderColor: "background.paper",
                   boxShadow: 1,
+                  animation: idx === 0
+                    ? `${currentRolePulse} 1.8s ease-in-out infinite`
+                    : "none",
                   display: { xs: "none", sm: "block" },
                   zIndex: 1,
                 }}
               />
+              <Box sx={{ pt: 0.25, pr: { md: 2 }, mb: { xs: 2, md: 0 } }}>
+                <Chip
+                  label={job.period}
+                  size="small"
+                  sx={{
+                    bgcolor: palette.maroonTint08,
+                    color: "primary.main",
+                    fontWeight: 700,
+                  }}
+                />
+                <Typography variant="caption" color="text.secondary" display="block" mt={1}>
+                  {idx === 0 ? "Current role" : "Previous role"}
+                </Typography>
+              </Box>
 
-              <Stack
-                direction={{ xs: "column", md: "row" }}
-                spacing={4}
-                sx={{
-                  ml: { md: idx % 2 === 0 ? 0 : "52%" },
-                  mr: { md: idx % 2 === 0 ? "52%" : 0 },
-                  textAlign: { md: idx % 2 === 0 ? "right" : "left" },
-                }}
-              >
-                <Box sx={{ width: "100%" }}>
-                  <Chip
-                    label={job.period}
-                    size="small"
-                    sx={{ bgcolor: "rgba(156,28,50,0.08)", color: "primary.main", fontWeight: 600, mb: 1 }}
-                  />
-                  <Typography variant="h5" fontWeight={800}>
+              <Box sx={{ display: { xs: "none", md: "block" } }} />
+
+              <Box>
+                <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                  <Typography variant="h5" fontWeight={800} mb={0.5}>
                     {job.role}
                   </Typography>
                   <Typography variant="subtitle1" color="primary.main" fontWeight={700} mb={2}>
                     {job.company}
                   </Typography>
-                </Box>
-              </Stack>
-
-              <Box sx={{ ml: { md: idx % 2 === 0 ? "52%" : 0 }, mr: { md: idx % 2 === 0 ? 0 : "52%" } }}>
-                <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
                   <Typography variant="body2" color="text.secondary" fontStyle="italic" mb={1.5}>
                     {job.summary}
                   </Typography>
@@ -105,7 +127,7 @@ export default function Experience() {
                   </List>
                   <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" mt={2}>
                     {job.tags.map((tag) => (
-                      <Chip key={tag} label={tag} size="small" variant="outlined" />
+                      <TechChip key={tag} label={tag} />
                     ))}
                   </Stack>
                 </Paper>

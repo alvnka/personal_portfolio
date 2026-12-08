@@ -4,10 +4,9 @@ import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
-import Chip from "@mui/material/Chip";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import { profile } from "../data/content";
+import { palette } from "../theme/theme";
 
 /**
  * Hero section.
@@ -53,7 +52,7 @@ export default function Hero() {
         sx={{
           position: "absolute",
           inset: 0,
-          backgroundImage: `linear-gradient(180deg, rgba(251,244,242,0.55) 0%, rgba(251,244,242,0.85) 100%), url(${HERO_BG_URL})`,
+          backgroundImage: `linear-gradient(180deg, ${palette.backgroundTint55} 0%, ${palette.backgroundTint85} 100%), url(${HERO_BG_URL})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           opacity,
@@ -64,19 +63,6 @@ export default function Hero() {
 
       <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
         <Stack spacing={3} maxWidth={760}>
-          <Chip
-            icon={<FiberManualRecordIcon sx={{ fontSize: 10, color: "primary.main" }} />}
-            label={profile.availability.toUpperCase()}
-            sx={{
-              alignSelf: "flex-start",
-              bgcolor: "rgba(156,28,50,0.08)",
-              color: "primary.main",
-              fontWeight: 600,
-              letterSpacing: 0.5,
-              "& .MuiChip-icon": { ml: 1 },
-            }}
-          />
-
           <Typography
             variant="h1"
             sx={{
@@ -102,14 +88,18 @@ export default function Hero() {
               size="large"
               endIcon={<ArrowForwardIcon />}
               href="#projects"
+              sx={{ fontFamily: `"Playfair Display", Georgia, serif`, fontWeight: 800 }}
             >
               View Portfolio
             </Button>
-            <Button variant="outlined" color="secondary" size="large" href="#contact">
+            <Button
+              variant="outlined"
+              color="secondary"
+              size="large"
+              href="#contact"
+              sx={{ fontFamily: `"Playfair Display", Georgia, serif`, fontWeight: 800 }}
+            >
               Get in Touch
-            </Button>
-            <Button variant="text" color="primary" size="large" href={`${import.meta.env.BASE_URL}Alvin_Ndungu_CV.pdf`} download>
-              Download Resume
             </Button>
           </Stack>
         </Stack>
